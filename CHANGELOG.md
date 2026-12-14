@@ -1,5 +1,13 @@
 # Changelog
 
+## GitHub formula rendering — December 14, 2026
+
+- Use fenced `math` blocks for all display equations, preserving matrix rows and multiline alignments.
+- Protect inline mathematical expressions from Markdown parsing and replace incompatible operator commands with upright mathematical text.
+- Display equation numbers outside the mathematical blocks while retaining the existing cross-reference anchors.
+
+This update corrects the Markdown presentation of the research notes.
+
 ## Expanded research package — December 14, 2026
 
 ### Repository presentation
