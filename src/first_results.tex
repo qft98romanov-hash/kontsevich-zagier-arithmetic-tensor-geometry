@@ -1,0 +1,1086 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{microtype}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Finite Integral Certificates for the Kontsevich--Zagier Conjecture: First Examples and a Tensor Criterion},
+  pdfauthor={Ivan Dorofeev},
+  pdfsubject={Period relations and finite integral certificates},
+  pdfkeywords={Kontsevich-Zagier conjecture, periods, arithmetic tensor geometry}
+}
+\urlstyle{same}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\kk}{\overline{\mathbb{Q}}}
+\newcommand{\dd}{\mathop{}\!\mathrm{d}}
+\newcommand{\dR}{\mathrm{dR}}
+\DeclareMathOperator{\ev}{ev}
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Cent}{Cent}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\GL}{GL}
+
+\title{Finite Integral Certificates for the\\
+Kontsevich--Zagier Conjecture:\\
+First Examples and a Tensor Criterion}
+\author{Ivan Dorofeev}
+\date{December 14, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give two explicit examples in which generators of a polynomial relation
+ideal admit finite certificates using additivity, algebraic changes of
+variables, and Stokes' formula. For three specified beta integrals
+\(A,B,P\), the relation ideal is \((XY-4Z)\). Its generator is certified
+by three changes of variables and a regular application of Stokes;
+completeness follows from the classical algebraic-independence theorem
+of Chudnovsky. For a specified elliptic curve without complex
+multiplication, we construct a finite algebraic certificate of the
+Legendre relation, using a fixed semialgebraic disk and no limiting
+argument. Completeness for its four basic periods together with
+\(2\pi i\) is conditional on the elliptic algebraic-independence assertion
+in the OpenAI preprint of December 11, 2026. Finally, a finite
+commutant criterion reduces completeness in bounded degree to certified
+matrix identities. These results concern fixed integral presentations
+and presentations already connected to them by allowed transformations;
+they do not establish the general Kontsevich--Zagier conjecture.
+\end{abstract}
+
+\section{Framework and scope}
+\label{sec:framework}
+
+Throughout, \(k=\kk\). Every individual calculation involves only
+finitely many algebraic coefficients and is therefore defined over a
+number field. Differential forms and semialgebraic chains have
+algebraic defining data. A complex integral is interpreted through its
+real and imaginary parts.
+
+The allowed relations are the three relations of
+Kontsevich and Zagier \cite[Section~1.2]{KZ}:
+\begin{enumerate}
+  \item linearity in the form and additivity in the chain;
+  \item algebraic changes of variables;
+  \item Stokes' formula.
+\end{enumerate}
+A \emph{finite integral certificate} is a finite derivation using these
+relations. All integrals under consideration are absolutely convergent.
+Algebraic integrands can equivalently be regarded as rational forms on
+algebraic covers with specified branches.
+
+Multiplication is represented by the external product:
+\begin{equation}
+  \left(\int_\gamma\omega\right)
+  \left(\int_\delta\eta\right)
+  =
+  \int_{\gamma\times\delta}\omega\wedge\eta.
+  \label{eq:product}
+\end{equation}
+This is the multiplication in the algebra of formal periods. In
+particular, a certificate can be multiplied by any fixed polynomial
+expression in specified period integrals.
+
+\subsection{From generators of relations to certificates}
+
+Let \(I_1,\ldots,I_m\) be fixed integral presentations, and consider
+\[
+  \ev:k[T_1,\ldots,T_m]\longrightarrow\mathbb{C},
+  \qquad T_j\longmapsto I_j.
+\]
+To prove completeness of finite certificates for polynomial expressions
+in these presentations, it is enough to find polynomials
+\(R_1,\ldots,R_s\) such that
+\[
+  \ker(\ev)=(R_1,\ldots,R_s)
+\]
+and to give a finite integral certificate for each
+\(R_\nu(I_1,\ldots,I_m)=0\).
+
+Indeed, an ideal-membership identity
+\[
+  F=\sum_{\nu=1}^s Q_\nu R_\nu
+\]
+produces a certificate for \(F(I_1,\ldots,I_m)=0\): multiply the
+certificates for the \(R_\nu\) by the required products of integrals
+and add them. Algebraic independence can be used to prove that the
+list of generators is complete. It is not an additional rule inside
+the certificate of an individual equality.
+
+\begin{remark}[Dependence on the integral presentations]
+For an arbitrary other integral \(J\), the inclusion of numerical
+values
+\[
+  J\in k[I_1,\ldots,I_m]
+\]
+does not itself supply an allowed transformation from the presentation
+of \(J\) to the corresponding polynomial expression. Constructing that
+transformation is part of the general problem. The classes considered
+below consist of polynomial expressions in the fixed presentations,
+together with any further presentations for which such a reduction
+has already been certified.
+\end{remark}
+
+The classical identities and transcendence theorems used below are not
+asserted to be new. The purpose is to make their integral certificates
+and the resulting completeness statements explicit, and to isolate
+a finite task for extending the construction.
+
+\section{An unconditional beta-integral class}
+\label{sec:beta}
+
+Define
+\begin{equation}
+  A=\int_0^1\frac{\dd x}{x^{3/4}\sqrt{1-x}},
+  \qquad
+  B=\int_0^1\frac{\dd y}{y^{1/4}\sqrt{1-y}},
+  \qquad
+  P=\int_0^1\frac{\dd t}{\sqrt{t(1-t)}}.
+  \label{eq:beta-definitions}
+\end{equation}
+All roots are the positive real roots. The endpoint singularities
+are integrable, since each singular exponent is strictly less than
+one. The substitutions \(x=s^4\) and \(y=s^4\) also give
+\begin{equation}
+  A=4\int_0^1\frac{\dd s}{\sqrt{1-s^4}},
+  \qquad
+  B=4\int_0^1\frac{s^2\,\dd s}{\sqrt{1-s^4}}.
+  \label{eq:elliptic-beta-forms}
+\end{equation}
+Thus this example already involves elliptic integrals.
+
+\begin{theorem}
+\label{thm:beta}
+For the evaluation map
+\[
+  \ev_{A,B,P}:k[X,Y,Z]\longrightarrow\mathbb{C},
+  \qquad (X,Y,Z)\longmapsto(A,B,P),
+\]
+one has
+\begin{equation}
+  \boxed{\ker(\ev_{A,B,P})=(XY-4Z).}
+  \label{eq:beta-kernel}
+\end{equation}
+Every polynomial equality between these specified integral
+presentations has a finite integral certificate.
+\end{theorem}
+
+\subsection{An integral certificate for the generator}
+\label{subsec:beta-certificate}
+
+Start with the product integral
+\[
+  AB=\int_{(0,1)^2}
+  x^{-3/4}(1-x)^{-1/2}
+  y^{-1/4}(1-y)^{-1/2}\,\dd x\,\dd y.
+\]
+
+\paragraph{First change of variables.}
+Set
+\[
+  u=xy,\qquad v=(1-x)y.
+\]
+The inverse map and its Jacobian are
+\[
+  x=\frac{u}{u+v},\qquad y=u+v,
+  \qquad
+  \det\frac{\partial(x,y)}{\partial(u,v)}
+  =\frac{1}{u+v}.
+\]
+The image of the open square is
+\[
+  \Delta=\{(u,v):u>0,\ v>0,\ u+v<1\}.
+\]
+The powers of \(u+v\) cancel because
+\[
+  \frac34+\frac12-\frac14-1=0.
+\]
+Consequently,
+\[
+  AB=\int_\Delta
+  u^{-3/4}v^{-1/2}(1-u-v)^{-1/2}\,\dd u\,\dd v.
+\]
+
+\paragraph{Second change of variables.}
+Set
+\[
+  u=s,\qquad v=(1-s)t,
+  \qquad
+  \det\frac{\partial(u,v)}{\partial(s,t)}=1-s.
+\]
+This identifies the open square in \((s,t)\) with \(\Delta\), and gives
+\[
+  AB=\int_{(0,1)^2}
+  \frac{s^{-3/4}}{\sqrt{t(1-t)}}\,\dd s\,\dd t.
+\]
+
+\paragraph{Third change of variables.}
+Write
+\[
+  D(w)=w^2+(1-w)^2,\qquad q(w)=\frac{w^2}{D(w)},
+\]
+and set
+\[
+  s=r^4,\qquad t=q(w).
+\]
+This simultaneously removes both endpoint singularities. On
+\(0<w<1\),
+\[
+  q'(w)=\frac{2w(1-w)}{D(w)^2}>0,
+  \qquad
+  \sqrt{q(w)(1-q(w))}=\frac{w(1-w)}{D(w)}.
+\]
+Hence
+\[
+  s^{-3/4}\,\dd s=4\,\dd r,
+  \qquad
+  \frac{\dd t}{\sqrt{t(1-t)}}=\frac{2\,\dd w}{D(w)},
+\]
+and therefore
+\begin{equation}
+  AB=\int_{[0,1]^2}\frac{8\,\dd r\wedge\dd w}{D(w)}.
+  \label{eq:beta-regular-square}
+\end{equation}
+The three maps are algebraic diffeomorphisms of the interiors of the
+stated domains. In particular, the inverse of the last map is
+algebraic:
+\[
+  r=s^{1/4},
+  \qquad
+  w=\frac{\sqrt{t}}{\sqrt{t}+\sqrt{1-t}}.
+\]
+
+\paragraph{Regular Stokes step.}
+Since
+\[
+  D(w)=2\left(w-\frac12\right)^2+\frac12\geq\frac12
+  \qquad(w\in\mathbb{R}),
+\]
+the rational form
+\[
+  \theta=\frac{8r}{D(w)}\,\dd w
+\]
+is regular in a neighborhood of the closed square. It satisfies
+\[
+  \dd\theta=\frac{8}{D(w)}\,\dd r\wedge\dd w.
+\]
+Stokes' formula leaves only the edge \(r=1\): the edge \(r=0\)
+contributes zero, and the pullback of \(\dd w\) to either edge
+\(w=0,1\) is zero. The same substitution \(t=q(w)\) in the
+definition of \(P\) now gives
+\begin{equation}
+  \boxed{
+  AB=8\int_0^1\frac{\dd w}{D(w)}=4P.
+  }
+  \label{eq:beta-generator}
+\end{equation}
+
+Thus Stokes is applied only to a regular form on a compact chain.
+All preceding changes of variables act on absolutely convergent
+integrals, as allowed in the original formulation
+\cite[Sections~1.1--1.2]{KZ}. No limiting passage through truncated
+domains is a step of this derivation. The certificate consists of
+three two-dimensional algebraic substitutions, one regular application
+of Stokes, and the indicated one-dimensional substitution for
+comparison with \(P\). It does not use the gamma function.
+
+\subsection{Completeness of the relation ideal}
+\label{subsec:beta-completeness}
+
+\begin{proof}[Proof of Theorem~\ref{thm:beta}]
+The classical theorem of Chudnovsky gives the algebraic independence
+of \(\pi\) and \(\Gamma(1/4)\). For its elliptic formulation and
+normalizations, see \cite[Section~13.4]{HuberMullerStach};
+the independence also follows from the quantitative result in
+\cite[Section~4]{RoyWaldschmidt}.
+
+Euler's beta integral gives the numerical identities
+\[
+  P=\pi,\qquad
+  A=\frac{\Gamma(1/4)^2}{\sqrt{2\pi}}.
+\]
+These identities are used here only to establish algebraic
+independence, not as rules in the integral certificate. In particular,
+\[
+  \Gamma(1/4)^4=2\pi A^2.
+\]
+The field \(k(\pi,A,\Gamma(1/4))\) is algebraic over
+\(k(\pi,A)\) and contains the two algebraically independent numbers
+\(\pi,\Gamma(1/4)\). It follows that
+\[
+  \trdeg_k k(A,P)=2.
+\]
+Using the already certified identity \(AB=4P\), we obtain an equality
+of fields of complex numbers
+\[
+  k(A,B)=k(A,P).
+\]
+Here \(A>0\), so division in this field comparison is legitimate.
+The comparison is used only in the independence argument; it is not
+a formal cancellation of a period inside a certificate. Thus \(A,B\)
+are algebraically independent over \(k\).
+
+For any \(F\in k[X,Y,Z]\), division by the monic polynomial
+\(Z-XY/4\) gives
+\[
+  F(X,Y,Z)=
+  Q(X,Y,Z)\left(Z-\frac{XY}{4}\right)
+  +F\left(X,Y,\frac{XY}{4}\right).
+\]
+If \(F(A,B,P)=0\), then \eqref{eq:beta-generator} and the independence
+of \(A,B\) imply
+\[
+  F\left(X,Y,\frac{XY}{4}\right)\equiv0.
+\]
+Therefore \(F\in(XY-4Z)\). The reverse inclusion follows from
+\eqref{eq:beta-generator}. Finally, multiplying and adding the
+certificate for that generator gives a finite certificate for every
+element of the ideal.
+\end{proof}
+
+\subsection{A finite procedure for producing certificates}
+
+To compare polynomial expressions \(F(A,B,P)\) and \(G(A,B,P)\),
+replace \(Z\) by \(XY/4\) in \(F-G\) and collect like terms. If the
+resulting polynomial in \(X,Y\) is nonzero, the two values are
+different. If it is zero, retain the quotient in the division by
+\(Z-XY/4\), and assemble the certificate from
+\eqref{eq:beta-generator}. This works in every finite degree.
+
+For example,
+\begin{align*}
+  &(A+B)^4-(A-B)^4-32P(A^2+B^2)\\
+  &\qquad=8(A^2+B^2)(AB-4P)=0.
+\end{align*}
+Its certificate is obtained directly by multiplying the certificate
+of \eqref{eq:beta-generator} by \(8(A^2+B^2)\).
+
+\section{An explicit elliptic curve and its periods}
+\label{sec:elliptic-data}
+
+Consider the smooth projective completion of
+\begin{equation}
+  E:\quad y^2=f(x),\qquad f(x)=4x^3-4x-1.
+  \label{eq:elliptic-curve}
+\end{equation}
+In Weierstrass normalization, \(g_2=4\), \(g_3=1\), and
+\[
+  g_2^3-27g_3^2=37>0.
+\]
+There are three distinct real roots \(e_3<e_2<e_1\), with
+\[
+  e_3\in(-1,-3/4),\qquad
+  e_2\in(-1/3,-1/5),\qquad
+  e_1\in(1,5/4).
+\]
+Moreover,
+\[
+  j(E)=1728\frac{4^3}{4^3-27}
+  =\frac{110592}{37}\notin\mathbb{Z}.
+\]
+The \(j\)-invariant of an elliptic curve with complex multiplication
+is an algebraic integer \cite[Theorem~8]{Li}. A rational algebraic
+integer is an integer. Hence \(E\) has no complex multiplication.
+
+We use the rational forms
+\begin{equation}
+  \omega=\frac{\dd x}{y},\qquad
+  \eta=\frac{x\,\dd x}{y}.
+  \label{eq:elliptic-forms}
+\end{equation}
+They are regular on the affine curve \(E\setminus\{\infty\}\) and
+represent the standard de Rham basis for a Weierstrass elliptic curve;
+\(\eta\) is a differential of the second kind at infinity
+\cite[Section~13.4]{HuberMullerStach}.
+
+\subsection{Cycles and orientations}
+
+Let \(a\) run from \(e_2\) to \(e_3\) along
+\(y=+\sqrt{f(x)}\), and return along \(y=-\sqrt{f(x)}\).
+Let \(b\) run from \(e_2\) to \(e_1\) along
+\(y=+i\sqrt{-f(x)}\), and return along
+\(y=-i\sqrt{-f(x)}\).
+
+These are smooth cycles on the curve. They intersect only at
+\(p=(e_2,0)\). In the local algebraic coordinate \(y\), their
+oriented tangent directions are respectively \(+\mathbb{R}\) and
+\(+i\mathbb{R}\). Thus
+\[
+  a\cdot b=1.
+\]
+The arcs and their specified branches are semialgebraic. They avoid
+the point at infinity.
+
+Define the period matrix and the Tate period by
+\begin{equation}
+  \Pi=
+  \begin{pmatrix}
+    p_{11}&p_{12}\\
+    p_{21}&p_{22}
+  \end{pmatrix}
+  =
+  \begin{pmatrix}
+    \displaystyle\int_a\omega&\displaystyle\int_a\eta\\[2mm]
+    \displaystyle\int_b\omega&\displaystyle\int_b\eta
+  \end{pmatrix},
+  \qquad
+  \tau=\int_{|z|=1}^{\mathrm{ccw}}\frac{\dd z}{z}=2\pi i.
+  \label{eq:period-matrix}
+\end{equation}
+Equivalently, the entries are the absolutely convergent integrals
+\begin{align}
+  p_{11}&=-2\int_{e_3}^{e_2}\frac{\dd x}{\sqrt{f(x)}},
+  &
+  p_{12}&=-2\int_{e_3}^{e_2}\frac{x\,\dd x}{\sqrt{f(x)}},
+  \label{eq:a-periods}\\
+  p_{21}&=-2i\int_{e_2}^{e_1}\frac{\dd x}{\sqrt{-f(x)}},
+  &
+  p_{22}&=-2i\int_{e_2}^{e_1}\frac{x\,\dd x}{\sqrt{-f(x)}}.
+  \label{eq:b-periods}
+\end{align}
+
+\section{A finite certificate of the Legendre relation}
+\label{sec:legendre}
+
+\begin{proposition}
+\label{prop:legendre}
+For the cycles and orientations specified above,
+\begin{equation}
+  \boxed{p_{11}p_{22}-p_{12}p_{21}=\tau.}
+  \label{eq:legendre}
+\end{equation}
+This equality has a finite integral certificate using rational
+differential forms and fixed semialgebraic chains.
+\end{proposition}
+
+Equation~\eqref{eq:legendre} is the classical Legendre relation
+\cite[Lemma~13.4.1]{HuberMullerStach}. The following construction
+gives a certificate directly in algebraic forms.
+
+\subsection{A rational primitive on the product}
+
+On \(E\times E\), use coordinates
+\((x_1,y_1),(x_2,y_2)\), and write
+\[
+  \omega_i=\frac{\dd x_i}{y_i},\qquad \eta_i=x_i\omega_i.
+\]
+Set
+\[
+  \alpha=
+  \frac{y_1+y_2}{2(x_1-x_2)}(\omega_1-\omega_2).
+\]
+We claim the identity of rational differential forms
+\begin{equation}
+  \dd\alpha=
+  \omega_1\wedge\eta_2-\eta_1\wedge\omega_2.
+  \label{eq:d-alpha}
+\end{equation}
+To verify it, put \(\delta=x_1-x_2\). From
+\[
+  2y_i\,\dd y_i=f'(x_i)\,\dd x_i
+\]
+one obtains
+\[
+  \dd\alpha=
+  \frac{
+    -\delta\bigl(f'(x_1)+f'(x_2)\bigr)
+    +2\bigl(f(x_1)-f(x_2)\bigr)
+  }{4\delta^2y_1y_2}\,\dd x_1\wedge\dd x_2.
+\]
+The numerator simplifies to \(-4\delta^3\):
+\begin{align*}
+  &-(x_1-x_2)\bigl(f'(x_1)+f'(x_2)\bigr)
+    +2\bigl(f(x_1)-f(x_2)\bigr)\\
+  &\hspace{35mm}=-4(x_1-x_2)^3.
+\end{align*}
+Consequently,
+\[
+  \dd\alpha=
+  \frac{x_2-x_1}{y_1y_2}\,\dd x_1\wedge\dd x_2
+  =\omega_1\wedge\eta_2-\eta_1\wedge\omega_2.
+\]
+
+On the product cycle \(C=a\times b\), the equality \(x_1=x_2\)
+holds only at \((p,p)\). At a branch point the form
+\(\dd x_i/y_i\) is regular, since locally
+\[
+  \frac{\dd x_i}{y_i}=\frac{2\,\dd y_i}{f'(x_i)}.
+\]
+It follows that \(\alpha\) is regular in a neighborhood of
+\(C\setminus\{(p,p)\}\). No point at infinity occurs on \(C\).
+
+\subsection{A regular correction at the intersection}
+
+Define
+\[
+  Q(x_1,x_2)=4(x_1^2+x_1x_2+x_2^2)-4,
+  \qquad h=y_1-y_2.
+\]
+The identity
+\[
+  (y_1-y_2)(y_1+y_2)=(x_1-x_2)Q
+\]
+gives the alternative expression
+\[
+  \alpha=\frac{Q}{2(y_1-y_2)}(\omega_1-\omega_2).
+\]
+Near \((p,p)\), put
+\[
+  \beta=\alpha-\frac{\dd h}{h}.
+\]
+The form \(\dd h/h\) is rational; no logarithmic function is
+introduced as a primitive. Using
+\begin{align*}
+  Q-f'(x_1)&=4(x_2-x_1)(x_2+2x_1),\\
+  f'(x_2)-Q&=4(x_2-x_1)(2x_2+x_1),
+\end{align*}
+and \(\omega_i=2\,\dd y_i/f'(x_i)\), we obtain
+\begin{equation}
+  \beta=
+  -\frac{4(y_1+y_2)}{Q}
+  \left(
+    \frac{x_2+2x_1}{f'(x_1)}\,\dd y_1+
+    \frac{2x_2+x_1}{f'(x_2)}\,\dd y_2
+  \right).
+  \label{eq:regular-beta}
+\end{equation}
+At \((p,p)\), one has \(Q=f'(e_2)\ne0\), so this expression is
+regular there. Moreover,
+\[
+  \dd\beta=\dd\alpha.
+\]
+
+\subsection{A fixed semialgebraic disk}
+
+Set
+\[
+  J=(-1/3,-1/5),\qquad \varepsilon=\frac{1}{100}.
+\]
+The polynomial \(f\) is strictly decreasing on \(J\), and
+\[
+  f(-1/3)=\frac{5}{27},
+  \qquad
+  f(-1/5)=-\frac{29}{125}.
+\]
+For every \(|s|,|t|\leq\varepsilon\), there are unique
+\(x_1,x_2\in J\) satisfying
+\[
+  f(x_1)=s^2,\qquad f(x_2)=-t^2.
+\]
+Define \(D_0\subset C\) by
+\begin{equation}
+  y_1=s,\qquad y_2=it,\qquad
+  s^2+t^2\leq\varepsilon^2,\qquad x_1,x_2\in J.
+  \label{eq:fixed-disk}
+\end{equation}
+The unique branches just specified make this a disk. After real
+and imaginary parts are separated, all of its defining data are
+rational. On the disk,
+\[
+  f'(x_i)\leq-\frac83,\qquad
+  Q(x_1,x_2)\leq-\frac83.
+\]
+Thus \eqref{eq:regular-beta} is regular throughout \(D_0\), and in
+a neighborhood of that compact chain.
+
+The product orientation induces \(\dd s\wedge\dd t\) on \(D_0\).
+The algebraic map
+\[
+  h=s-it
+\]
+reverses orientation and identifies the disk with the disk of radius
+\(\varepsilon\) in the complex \(h\)-plane.
+
+\subsection{Two applications of Stokes}
+
+\begin{proof}[Completion of the certificate for Proposition~\ref{prop:legendre}]
+Write
+\[
+  \Omega=\omega_1\wedge\eta_2-\eta_1\wedge\omega_2.
+\]
+By additivity and Stokes,
+\begin{align*}
+  \int_C\Omega
+  &=
+  \int_{C\setminus\operatorname{int}(D_0)}\dd\alpha
+  +\int_{D_0}\dd\beta\\
+  &=
+  -\int_{\partial D_0}\alpha+\int_{\partial D_0}\beta\\
+  &=-\int_{\partial D_0}\frac{\dd h}{h}\\
+  &=\tau.
+\end{align*}
+The last equality is the algebraic change of variables
+\(h=\varepsilon z\), with the orientation reversal noted above.
+On the other hand, the external-product identity gives
+\[
+  \int_C\Omega=p_{11}p_{22}-p_{12}p_{21}.
+\]
+This proves \eqref{eq:legendre}. All chains are fixed, and the forms
+used in either Stokes application are regular in neighborhoods of
+the corresponding chains. There is no passage to the limit
+\(\varepsilon\to0\).
+\end{proof}
+
+\section{Arithmetic tensor geometry as an external input}
+\label{sec:conditional}
+
+The additional input considered here is the period-orbit assertion
+in the OpenAI preprint \emph{Monodromy and algebraic relations among
+periods}, dated December 11, 2026 \cite{OpenAI}. It propagates
+polynomial relations along the orbit of the connected arithmetic
+group for the compatible systems under consideration. The elliptic
+consequence stated there is algebraic independence of the four
+entries of a full period matrix for an elliptic curve without
+complex multiplication.
+
+For this note, the precise external assumption is the following:
+\begin{quote}
+  The four numbers \(p_{11},p_{12},p_{21},p_{22}\) in
+  \eqref{eq:period-matrix} are algebraically independent over \(k\).
+\end{quote}
+The proof of that external assertion is not verified here. Every
+completeness statement that uses it is explicitly conditional.
+
+To explain the role of the group, suppose the relevant period-orbit
+assertion takes the form
+\[
+  F(\Pi)=0\quad\Longrightarrow\quad
+  F(g\Pi)=0\qquad(g\in\GL_2(\mathbb{C}))
+\]
+for \(F\in k[X_{11},X_{12},X_{21},X_{22}]\).
+Proposition~\ref{prop:legendre} gives \(\det\Pi=\tau\ne0\).
+The orbit \(\GL_2(\mathbb{C})\Pi\) is therefore
+\(\GL_2(\mathbb{C})\), which is Zariski dense in the space of
+all \(2\times2\) matrices. Hence the assertion implies that any
+such \(F\) is identically zero. Only this independence consequence
+is needed below.
+
+\begin{theorem}[Conditional elliptic completeness]
+\label{thm:elliptic}
+Assume the external algebraic-independence assertion just stated.
+For the evaluation map
+\[
+  \ev_{\Pi,\tau}:
+  k[X_{11},X_{12},X_{21},X_{22},T]\longrightarrow\mathbb{C},
+  \qquad X_{ij}\longmapsto p_{ij},\quad T\longmapsto\tau,
+\]
+one has
+\begin{equation}
+  \boxed{
+  \ker(\ev_{\Pi,\tau})=
+  (X_{11}X_{22}-X_{12}X_{21}-T).
+  }
+  \label{eq:elliptic-kernel}
+\end{equation}
+Every polynomial equality between these five fixed integral
+presentations has a finite integral certificate.
+\end{theorem}
+
+\begin{proof}
+Put
+\[
+  \Delta(X)=X_{11}X_{22}-X_{12}X_{21}.
+\]
+For any polynomial \(F(X,T)\), division by the monic polynomial
+\(T-\Delta(X)\) gives
+\[
+  F(X,T)=Q(X,T)(T-\Delta(X))+F(X,\Delta(X)).
+\]
+If \(F(\Pi,\tau)=0\), then \eqref{eq:legendre} implies
+\[
+  F(\Pi,\det\Pi)=0.
+\]
+The assumed algebraic independence of the four entries of \(\Pi\)
+therefore yields
+\[
+  F(X,\Delta(X))\equiv0.
+\]
+This proves \eqref{eq:elliptic-kernel}. The generator has the
+unconditional certificate constructed in Section~\ref{sec:legendre}.
+Multiplying and adding that certificate proves the final assertion.
+\end{proof}
+
+The two ingredients have distinct roles. The arithmetic input
+excludes further relations among the numerical values. The rational
+forms \(\alpha,\beta\) supply the permitted derivation of the
+generator. Neither ingredient replaces the other.
+
+\section{Why a lattice basis is not enough}
+\label{sec:saturation}
+
+Consider the binomials
+\[
+  r_1=xz-y^2,\qquad r_2=yw-z^2.
+\]
+Their exponent differences
+\[
+  (1,-2,1,0),\qquad (0,1,-2,1)
+\]
+form a full integral basis of
+\[
+  \ker_{\mathbb{Z}}
+  \begin{pmatrix}
+    1&1&1&1\\
+    0&1&2&3
+  \end{pmatrix}.
+\]
+Indeed, a vector \(c=(c_0,c_1,c_2,c_3)\) in this kernel satisfies
+\[
+  c_2=c_0-2c_3,\qquad c_1=-2c_0+c_3,
+\]
+so it equals \(c_0(1,-2,1,0)+c_3(0,1,-2,1)\).
+
+Nevertheless,
+\[
+  r_3=xw-yz
+\]
+does not belong to \((r_1,r_2)\). At the point \((1,0,0,1)\),
+both \(r_1\) and \(r_2\) vanish, whereas \(r_3=1\). At the same time,
+\begin{equation}
+  zr_3=wr_1+yr_2.
+  \label{eq:saturation-identity}
+\end{equation}
+For complex numbers with \(z\ne0\), one can cancel \(z\).
+The three integral-transformation rules, however, do not include
+an unrestricted cancellation rule for a nonzero period. Thus
+certificates for \(r_1=0\) and \(r_2=0\) give a certificate for
+\(zr_3=0\), but a certificate for \(r_3=0\) still has to be supplied.
+
+The corresponding toric ideal is
+\begin{equation}
+  (xz-y^2,\ xw-yz,\ yw-z^2).
+  \label{eq:toric-ideal}
+\end{equation}
+For completeness, consider
+\[
+  \varphi:k[x,y,z,w]\longrightarrow k[u,v],
+  \qquad
+  (x,y,z,w)\longmapsto(u,uv,uv^2,uv^3).
+\]
+The three displayed generators lie in \(\ker\varphi\).
+In lexicographic order \(x>y>z>w\), their leading monomials are
+\(xz,xw,yw\). They form a Gr\"obner basis: the two nontrivial
+overlap identities are
+\[
+  wr_1-zr_3=-yr_2,\qquad
+  yr_3-xr_2=zr_1,
+\]
+and the remaining pair has relatively prime leading monomials.
+For each total degree \(m\), the standard monomials fall into the
+three disjoint families
+\[
+  x^ay^b\ (a\geq1),\qquad
+  y^bz^c,\qquad
+  z^cw^e\ (e\geq1),
+\]
+with total degree \(m\) in each family. Their images have the form
+\(u^mv^j\), with \(j\) running respectively through
+\[
+  0,\ldots,m-1;\qquad
+  m,\ldots,2m;\qquad
+  2m+1,\ldots,3m.
+\]
+They are distinct. Standard monomials of different degrees also
+have distinct images. Hence no nonzero normal form lies in the
+kernel, proving \eqref{eq:toric-ideal}.
+
+An approach based on exponent lattices must therefore certify
+generators of the polynomial ideal itself, for example a suitable
+Gr\"obner basis, rather than only a basis of the lattice. In
+Sections~\ref{sec:beta} and~\ref{sec:conditional}, this obstruction
+does not arise: the equality of ideals follows by direct division
+by a monic polynomial.
+
+\section{A finite criterion using a commutant}
+\label{sec:commutant}
+
+This section isolates a sufficient finite task for more general
+pure period systems. Let \(P\in\GL_n(\mathbb{C})\) be a matrix of
+fixed integral presentations, let
+\(G\subset\GL_n\) be a reductive algebraic group over
+\(\mathbb{Q}\), and fix \(d\geq1\). Define
+\begin{equation}
+  W_d=\bigoplus_{j=0}^d(\mathbb{Q}^n)^{\otimes j},
+  \qquad
+  P_d=\bigoplus_{j=0}^d P^{\otimes j},
+  \qquad
+  \rho_d(g)=\bigoplus_{j=0}^d g^{\otimes j}.
+  \label{eq:tensor-truncation}
+\end{equation}
+The zeroth tensor power is the one-dimensional trivial
+representation. It is needed to include constant polynomial terms.
+
+\begin{lemma}[Finite commutant criterion]
+\label{lem:commutant}
+Suppose the following data and properties are given.
+\begin{enumerate}
+  \item For every \(F\in k[X_{ab}]\) of degree at most \(d\),
+  \[
+    F(P)=0\quad\Longrightarrow\quad
+    F(gP)=0\qquad(g\in G(\mathbb{C})).
+  \]
+  \item A finite collection of rational matrices
+  \(A_{\nu,\mathrm{B}}\), \(1\leq\nu\leq r\), generates
+  \(\End_G(W_d)\) as a unital \(\mathbb{Q}\)-algebra.
+  \item The matrices
+  \[
+    A_{\nu,\dR}=P_d^{-1}A_{\nu,\mathrm{B}}P_d
+  \]
+  have algebraic entries and are specified exactly.
+  \item Every matrix entry of the identities
+  \begin{equation}
+    A_{\nu,\mathrm{B}}P_d=P_dA_{\nu,\dR}
+    \label{eq:commutant-certificates}
+  \end{equation}
+  has a finite integral certificate.
+\end{enumerate}
+Then every polynomial relation among the entries of \(P\) of degree
+at most \(d\) has a finite integral certificate. Once the
+certificates in \eqref{eq:commutant-certificates} are supplied, the
+remaining construction is exact linear algebra over a number field.
+\end{lemma}
+
+\begin{proof}
+For a variable matrix \(T\), set
+\[
+  T_d=\bigoplus_{j=0}^d T^{\otimes j}.
+\]
+Every monomial of degree \(j\leq d\) in the entries of \(T\) is a
+matrix entry of \(T^{\otimes j}\). Thus any polynomial \(F(T)\)
+of degree at most \(d\) can be written
+\[
+  F(T)=L(T_d)
+\]
+for a \(k\)-linear functional \(L\) on the space of matrices of size
+\(N=\dim W_d\).
+
+Consider the \(k\)-linear map
+\[
+  \mathcal{E}:\operatorname{Mat}_N(k)
+  \longrightarrow\bigoplus_{\nu=1}^r\operatorname{Mat}_N(k),
+  \qquad
+  \mathcal{E}(X)=
+  \bigl(A_{\nu,\mathrm{B}}X-XA_{\nu,\dR}\bigr)_\nu.
+\]
+By the definition of \(A_{\nu,\dR}\), the equation
+\(\mathcal{E}(X)=0\) is equivalent, after scalar extension to
+\(\mathbb{C}\), to the condition that \(XP_d^{-1}\) commute
+with every \(A_{\nu,\mathrm{B}}\). Since these matrices generate
+the commutant algebra, it follows that
+\begin{equation}
+  \ker\mathcal{E}_{\mathbb{C}}
+  =
+  \Cent\bigl(\End_G(W_{d,\mathbb{C}})\bigr)P_d.
+  \label{eq:kernel-centralizer}
+\end{equation}
+
+Reductivity in characteristic zero implies semisimplicity of
+\(W_{d,\mathbb{C}}\). The finite-dimensional double-commutant
+theorem therefore gives
+\begin{equation}
+  \Cent\bigl(\End_G(W_{d,\mathbb{C}})\bigr)
+  =
+  \Span_{\mathbb{C}}\rho_d(G(\mathbb{C})).
+  \label{eq:double-commutant}
+\end{equation}
+More explicitly, for an isotypic decomposition
+\[
+  W_{d,\mathbb{C}}
+  \simeq
+  \bigoplus_\lambda U_\lambda\otimes\mathbb{C}^{m_\lambda},
+\]
+the commutant is
+\(\bigoplus_\lambda
+  1_{U_\lambda}\otimes\End(\mathbb{C}^{m_\lambda})\),
+and its centralizer is
+\(\bigoplus_\lambda
+  \End(U_\lambda)\otimes1_{\mathbb{C}^{m_\lambda}}\).
+This is precisely the algebra linearly spanned by the group action.
+Combining \eqref{eq:kernel-centralizer} and
+\eqref{eq:double-commutant}, we obtain
+\[
+  \ker\mathcal{E}_{\mathbb{C}}
+  =
+  \Span_{\mathbb{C}}
+  \{\rho_d(g)P_d:g\in G(\mathbb{C})\}.
+\]
+
+If \(F(P)=0\), the first hypothesis says
+\[
+  L(\rho_d(g)P_d)=F(gP)=0
+  \qquad(g\in G(\mathbb{C})).
+\]
+Hence \(L\) vanishes on \(\ker\mathcal{E}_{\mathbb{C}}\) and
+belongs to the row space of the matrix of \(\mathcal{E}\) after
+extension of scalars to \(\mathbb{C}\).
+
+Both that matrix and \(L\) are defined over \(k\). A linear system
+over \(k\) that has a solution over \(\mathbb{C}\) also has a
+solution over \(k\), by row reduction. Therefore
+\[
+  L(X)=
+  \sum_{\nu,a,b}c_{\nu ab}
+  \bigl(A_{\nu,\mathrm{B}}X-XA_{\nu,\dR}\bigr)_{ab},
+  \qquad c_{\nu ab}\in k.
+\]
+The coefficients can in fact be chosen in a number field containing
+the finitely many input coefficients. Substituting \(X=T_d\)
+gives the polynomial identity
+\[
+  F(T)=
+  \sum_{\nu,a,b}c_{\nu ab}
+  \bigl(A_{\nu,\mathrm{B}}T_d-T_dA_{\nu,\dR}\bigr)_{ab}.
+\]
+At \(T=P\), each term on the right has a certificate by hypothesis.
+Their finite linear combination is the required certificate.
+No division by a period is used.
+\end{proof}
+
+\subsection{What the hypotheses require}
+
+The algebraicity of the \(A_{\nu,\dR}\) cannot be omitted:
+otherwise the linear system could involve unspecified
+transcendental coefficients. It is also insufficient to know the
+abstract dimension of the commutant. Its generators must be given
+explicitly, their de Rham matrices must be known exactly, and
+their compatibility with integration must be certified.
+
+The inverse \(P_d^{-1}\) in the formulation of the third hypothesis
+describes a numerical conjugation. The certificate construction
+uses only the supplied algebraic matrices and
+\eqref{eq:commutant-certificates}; it does not introduce inverses
+of periods into the formal period algebra.
+
+The use of endomorphisms to describe formal period relations has
+precedents. H\"ormann describes formal periods of principal objects
+in terms of endomorphisms; semisimple objects are included in that
+framework \cite[Section~6, Proposition~6.4]{Hormann}.
+Lemma~\ref{lem:commutant} isolates a finite matrix criterion with
+all required inputs stated explicitly.
+
+\section{Scope and the next geometric task}
+\label{sec:scope}
+
+For a fixed degree \(d\), the next task suggested by
+Lemma~\ref{lem:commutant} is to construct geometric representatives
+of generators of
+\[
+  \End_G\left(\bigoplus_{j=0}^d M^{\otimes j}\right)
+\]
+and to turn their compatibility with integration into finite
+integral certificates.
+
+For \(M=H^1(A)\), with \(A\) an abelian variety, algebraic
+correspondences on powers of \(A\) are natural candidates.
+An application of the lemma requires proof that the chosen
+correspondences account for the entire required commutant,
+calculation of their algebraic matrices, and explicit certificates
+for the comparison identities. Equality of dimensions or agreement
+of numerical tensor invariants alone does not supply those steps.
+
+For a general mixed system the relevant group may be
+nonreductive. The proof by semisimplicity and double commutants
+then does not apply automatically. A more general construction
+has to account for subobjects and exact sequences; a formalism
+for zero periods in this setting is developed in
+\cite[Theorem~1.2]{Hormann}.
+
+The results established in this note have the following scope:
+\begin{enumerate}
+  \item The identity \(AB=4P\) has an explicit finite integral
+  certificate. Chudnovsky's classical theorem makes that
+  certificate complete for all polynomial relations in the
+  three fixed beta-integral presentations.
+  \item The Legendre relation for the specified elliptic curve
+  has an unconditional finite certificate. Completeness for
+  its four specified periods and \(\tau\) is conditional on
+  the external independence assertion in \cite{OpenAI}.
+  \item The finite commutant criterion is proved under its four
+  stated hypotheses. Geometric certificates for the full
+  commutant of an arbitrary period system have not been
+  constructed here.
+\end{enumerate}
+In particular, these results do not identify arbitrary integral
+presentations solely from equality of their values. The general
+Kontsevich--Zagier conjecture remains outside the conclusions of
+this note.
+
+For comments, corrections, or collaboration, please contact me at
+\href{mailto:qft98romanov@gmail.com}{\texttt{qft98romanov@gmail.com}}.
+
+\clearpage
+\begin{thebibliography}{9}
+
+\bibitem{KZ}
+M.~Kontsevich and D.~Zagier,
+\emph{Periods},
+in \emph{Mathematics Unlimited---2001 and Beyond},
+Springer, 2001, pp.~771--808.
+\href{https://people.mpim-bonn.mpg.de/zagier/files/periods/fulltext.pdf}
+{Authors' PDF}.
+
+\bibitem{HuberMullerStach}
+A.~Huber and S.~M\"uller-Stach,
+\emph{Periods and Nori Motives},
+Part~IV of the 2015 draft, Section~13.4;
+in particular Lemma~13.4.1, Example~13.4.2, and the discussion
+of Chudnovsky's theorem.
+\href{https://home.mathematik.uni-freiburg.de/arithgeom/preprints/buch-alt/partIV.pdf}
+{Authors' manuscript}.
+The numbering cited in this note is that of this draft.
+
+\bibitem{RoyWaldschmidt}
+D.~Roy and M.~Waldschmidt,
+\emph{Simultaneous Approximation and Algebraic Independence},
+The Ramanujan Journal \textbf{1} (1997), 379--430, Section~4.
+\href{https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/xq22667638726378.pdf}
+{Authors' PDF}.
+
+\bibitem{Li}
+C.~Li,
+\emph{Complex multiplication and singular moduli},
+Theorem~8.
+\href{https://www.math.columbia.edu/~chaoli/docs/MinorThesis3.html}
+{Author's text}.
+
+\bibitem{OpenAI}
+OpenAI,
+\emph{Monodromy and algebraic relations among periods},
+preprint dated December~11, 2026;
+the period-orbit bound and its elliptic consequence.
+\href{https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf}
+{Official preprint}.
+Used as the external input to Theorem~\ref{thm:elliptic}.
+
+\bibitem{Hormann}
+F.~H\"ormann,
+\emph{A note on formal periods},
+arXiv:2106.03803v2, 2021;
+Theorem~1.2, Section~6, and Proposition~6.4.
+\href{https://arxiv.org/html/2106.03803v2}
+{Author's manuscript}.
+
+\end{thebibliography}
+
+\end{document}
